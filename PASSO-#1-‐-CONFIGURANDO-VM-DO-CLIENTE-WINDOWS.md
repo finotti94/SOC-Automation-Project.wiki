@@ -1,6 +1,11 @@
+## Especificações da VM
 > Imagem do SO: [Windows](https://www.microsoft.com/en-ca/software-download/windows10)  
+> RAM: 4GB  
+> HDD: 50G  
 > Login: Cliente  
 > Senha: cliente
+
+## Procedimentos de Configuração
 
 1. Baixar o [sysmon](https://learn.microsoft.com/pt-br/sysinternals/downloads/sysmon) e extrair a pasta compactada;  
 
@@ -28,13 +33,3 @@ Para checar se o sysmon está realmente instalado, vá em **Serviços** e procur
 Ou ainda, abrir o **Visualizador de Eventos**, ir em **Logs de Aplicativos e Serviços/Microsoft/Windows** e buscar pelo _Sysmon_:
 
 ![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/584a323c-47b1-4c43-8558-3e5a56057831)
-
-## Wazuh
-> Imagem do SO: [Ubuntu](https://ubuntu.com/download/desktop)  
-> Login: Cliente  
-> Senha: cliente
-
-## TheHive
-> Imagem do SO: [Ubuntu](https://ubuntu.com/download/desktop)  
-> Login: Cliente  
-> Senha: cliente
