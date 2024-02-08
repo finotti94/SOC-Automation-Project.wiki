@@ -26,6 +26,11 @@ Após a instalação do Wazuh, é importante guardar as informações de user e 
 
 ![wazuh_2](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/312b7a42-0ddc-4fc6-906f-5dc5a24d8c95)
 
+user: admin  
+password: tiT+8r*Xi1W97zH8NH34uqpIuw?oMni7  
+
 Use o comando `ip address` para saber o IP da máquina onde o Wazuh está instalado. Neste caso, o número IP é o **192.168.0.86**.
 
 Na sua máquina host, abra o browser e insira o endereço **http://192.168.0.86**.
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/f9813142-4ab2-4e16-8f77-b7fef1715560)
