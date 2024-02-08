@@ -25,9 +25,13 @@ Uma janela aparecerá, basta clicar em Aceitar.
 
 ![powershell_3](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/6385db7b-c3c5-4ca4-9839-e7bf6e458608)
 
-Para checar se o sysmon está realmente instalado, vá em Serviços e procure por _Sysmon64_:
+Para checar se o sysmon está realmente instalado, vá em **Serviços** e procure por _Sysmon64_:
 
 ![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/fdad180b-350c-45cd-8ce9-3b8c101ce9fd)
+
+Ou ainda, abrir o **Visualizador de Eventos**, ir em **Logs de Aplicativos e Serviços/Microsoft/Windows** e buscar pelo _Sysmon_:
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/584a323c-47b1-4c43-8558-3e5a56057831)
 
 ## Wazuh
 > Imagem do SO: [Ubuntu](https://ubuntu.com/download/desktop)  
