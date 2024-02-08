@@ -2,6 +2,7 @@
 > Imagem do SO: [Ubuntu 22.04 LTS](https://ubuntu.com/download/desktop)  
 > RAM: 8GB (Recomendado 16 GB)  
 > HDD: 50GB  
+> CPU: 2
 > Login: wazuh  
 > Senha: wazuh  
 
@@ -19,4 +20,12 @@
 
 `curl -sO https://packages.wazuh.com/4.7/wazuh-install.sh && sudo bash ./wazuh-install.sh -a` 
  
-Caso o comando não funcione, será necessário instalar o comando _curl_: `sudo apt install curl`, e depois para verificar se foi instalado e a versão: `curl --version`
+Caso o comando não funcione, será necessário instalar o comando _curl_: `sudo apt install curl`, e depois para verificar se foi instalado e a versão: `curl --version`  
+
+Após a instalação do Wazuh, é importante guardar as informações de user e password:
+
+![wazuh_2](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/312b7a42-0ddc-4fc6-906f-5dc5a24d8c95)
+
+Use o comando `ip address` para saber o IP da máquina onde o Wazuh está instalado. Neste caso, o número IP é o **192.168.0.86**.
+
+Na sua máquina host, abra o browser e insira o endereço **http://192.168.0.86**.
