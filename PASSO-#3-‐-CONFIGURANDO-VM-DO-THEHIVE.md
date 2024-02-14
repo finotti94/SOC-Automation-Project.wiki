@@ -67,4 +67,13 @@ Na opção _seeds_, deverá ser substituído o _127.0.0.1:7000_ pelo IP da máqu
 
 ![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/4043571b-a3b8-40fd-8fd3-b1f090c7dd8b)
 
-Feche o arquivo usando Ctrl+X, e depois pressionando Y.
+Feche o arquivo usando Ctrl+X, e depois pressionando Y.  
+
+2. Após configurar o Cassandra, devemos interromper o serviço e apagar os arquivos antigos do Cassandra:  
+
+`sytemctl stop cassandra.service`
+`rm -rf /var/lib/cassandra/*`
+`sytemctl start cassandra.service`
+
+Para checar se o serviço está ativo, utilize o comando `sytemctl status cassandra.service`. Ele deve apresentar esta tela:  
+
