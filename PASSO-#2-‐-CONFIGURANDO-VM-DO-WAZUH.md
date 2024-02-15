@@ -2,7 +2,7 @@
 > Imagem do SO: [Ubuntu 22.04 LTS](https://ubuntu.com/download/desktop)  
 > RAM: 8GB (Recomendado 16 GB)  
 > HDD: 50GB  
-> CPU: 2
+> CPU: 2  
 > Login: wazuh  
 > Senha: wazuh  
 
