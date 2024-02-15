@@ -8,27 +8,29 @@
 
 ## Procedimentos de Pré-configuração
 
-Para configurarmos o TheHive, será necessário instalar alguns componentes: Java, Cassandra e o Elasticsearch.
-
-### Java  
-Abra o terminal e digite os seguintes comandos:  
+Para configurarmos o TheHive, será necessário instalar alguns componentes: Java, Cassandra, Elasticsearch e o TheHive. Recomendo que insira os comandos um por um para evitar qualquer tipo de problema. Com uma máquina virtual limpa, abrimos o terminal e já logo inserimos os comandos:  
 
 `sudo su`  
 `cd /root`  
-`apt-get update && apt-get upgrade -y`  
+`apt-get update && apt-get upgrade -y`
 
-Estes podem ser inseridos de uma vez no terminal:
+### Dependências 
+
+`apt install wget gnupg apt-transport-https git ca-certificates ca-certificates-java curl  software-properties-common python3-pip lsb-release`
+
+### Java  
+Digite os seguintes comandos:  
 
 `wget -qO- https://apt.corretto.aws/corretto.key | sudo gpg --dearmor  -o /usr/share/keyrings/corretto.gpg`  
 `echo "deb [signed-by=/usr/share/keyrings/corretto.gpg] https://apt.corretto.aws stable main" |  sudo tee -a /etc/apt/sources.list.d/corretto.sources.list`  
 `sudo apt update`  
 `sudo apt install java-common java-11-amazon-corretto-jdk`  
 `echo JAVA_HOME="/usr/lib/jvm/java-11-amazon-corretto" | sudo tee -a /etc/environment `  
-`export JAVA_HOME="/usr/lib/jvm/java-11-amazon-corretto"`
+`export JAVA_HOME="/usr/lib/jvm/java-11-amazon-corretto"`  
 
 ### Cassandra  
 
-Abra o terminal e digite os seguintes comandos:  
+Digite os seguintes comandos:  
 
 `wget -qO -  https://downloads.apache.org/cassandra/KEYS | sudo gpg --dearmor  -o /usr/share/keyrings/cassandra-archive.gpg`  
 `echo "deb [signed-by=/usr/share/keyrings/cassandra-archive.gpg] https://debian.cassandra.apache.org 40x main" |  sudo tee -a /etc/apt/sources.list.d/cassandra.sources.list`  
@@ -37,7 +39,7 @@ Abra o terminal e digite os seguintes comandos:
 
 ### Elasticsearch  
 
-Abra o terminal e digite os seguintes comandos:  
+Digite os seguintes comandos:  
 
 `wget -qO - https://artifacts.elastic.co/GPG-KEY-elasticsearch |  sudo gpg --dearmor -o /usr/share/keyrings/elasticsearch-keyring.gpg`  
 `sudo apt-get install apt-transport-https`  
@@ -45,9 +47,20 @@ Abra o terminal e digite os seguintes comandos:
 `sudo apt update`  
 `sudo apt install elasticsearch`  
 
+### TheHive  
+
+Digite os seguintes comandos:  
+
+`wget -O- https://archives.strangebee.com/keys/strangebee.gpg | sudo gpg --dearmor -o /usr/share/keyrings/strangebee-archive-keyring.gpg`  
+`echo 'deb [signed-by=/usr/share/keyrings/strangebee-archive-keyring.gpg] https://deb.strangebee.com thehive-5.2 main' | sudo tee -a /etc/apt/sources.list.d/strangebee.list`  
+`sudo apt-get update`  
+`sudo apt-get install -y thehive`  
+
 ## Procedimentos de Configuração  
 
-1. Seguindo pelo terminal, agora vamos começar configurando o Cassandra:
+### Cassandra  
+
+Seguindo pelo terminal, agora vamos começar configurando o Cassandra:
 
 `nano /etc/cassandra/cassandra.yaml `
 
@@ -71,9 +84,30 @@ Feche o arquivo usando Ctrl+X, e depois pressionando Y.
 
 2. Após configurar o Cassandra, devemos interromper o serviço e apagar os arquivos antigos do Cassandra:  
 
-`sytemctl stop cassandra.service`
-`rm -rf /var/lib/cassandra/*`
-`sytemctl start cassandra.service`
+`sytemctl stop cassandra.service`  
+`rm -rf /var/lib/cassandra/*`  
+`sytemctl start cassandra.service`  
 
 Para checar se o serviço está ativo, utilize o comando `sytemctl status cassandra.service`. Ele deve apresentar esta tela:  
 
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/d7237103-71f5-42f3-aa68-96a1acace55f)
+
+### Elasticsearch
+
+Seguindo pelo terminal, agora vamos começar configurando o Elasticsearch:
+
+`nano /etc/elasticsearch/elasticsearch.yml `  
+
+Tirar do comentário as linhas `cluster.name` (adicionar um nome de sua escolha) e `node.name`:
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/bc208610-abbb-4f53-90b6-991070de6925)
+
+Mais abaixo, tirar do comentário a linha network.host (colocar o IP da máquina (neste caso 192.168.0.88)) e também a linha _http.port_:
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/cc75d918-6bb1-4530-8f97-beff800b8a1c)
+
+Por último, tirar o comentário da linha _cluster.initial_master_nodes_ e deixar apenas o _node-1_:
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/4a7805dd-7ae1-4e36-b23e-d980fb96d334)
+
+Feche o arquivo usando Ctrl+X, e depois pressionando Y.
