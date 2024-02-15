@@ -163,3 +163,10 @@ Hora de ativar o TheHive! Entre com os comandos:
 Para checar se o serviço está ativo, utilize o comando `sytemctl status thehive`. Ele deve apresentar esta tela:  
 
 ![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/fae12ee0-4656-47b3-814f-17ea13b47b0a)
+
+Por fim, testar na sua máquina host se o dashboard do TheHive está acessível (http://192.168.0.88:9000) e testar o login e senha padrão:  
+
+Login: admin@thehive.local
+Senha: secret
+
+![THEHIVE](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/3ab2bf76-3319-4121-8ff1-288a2b552a68)
