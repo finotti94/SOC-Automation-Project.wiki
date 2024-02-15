@@ -64,13 +64,13 @@ Seguindo pelo terminal, agora vamos começar configurando o Cassandra:
 
 `nano /etc/cassandra/cassandra.yaml `  
 
-Tirar do comentário as linhas _cluster.name_ (adicionar um nome de sua escolha) e _node.name_:
+Tirar do comentário as linhas _cluster.name_ (adicionar um nome de sua escolha, neste caso **thehive_1**) e _node.name_:
 
 ![cassandra_1](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/4c98d5a9-ef7e-4dc4-b5a4-7e6cea1f40e1)  
 
 **Use Ctrl+W para procurar palavras-chave mais rápido.**  
 
-Na opção _listen_address_, deverá ser colocado o IP da máquina (neste caso, 192.168.0.87).  
+Na opção _listen_address_, deverá ser colocado o IP da máquina (neste caso, **192.168.0.87**).  
 
 ![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/579883b0-221d-4a46-ae5d-6a64a557e618)
 
@@ -122,3 +122,44 @@ Após configurar o Elasticsearch, devemos iniciar o serviço:
 Para checar se o serviço está ativo, utilize o comando `sytemctl status elasticsearch`. Ele deve apresentar esta tela:  
 
 ![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/ad3b1168-a0c9-451f-8dd6-a0a1cbabd38d)
+
+Com os dois serviços ativos e rodando, agora iremos para a configuração do TheHive.  
+
+### TheHive  
+
+Antes de começarmos a configuração, precisamos checar se o usuário e grupo do TheHive possuem acesso ao caminho. Na imagem, o root é quem possui o acesso ao diretório do TheHive, e será necessário alterar isso.  
+
+`ls -la /opt/thp`
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/d1737d97-eb13-482f-bcb2-847178a3e698)
+
+Entramos com o comando `chown -R thehive:thehive /opt/thp` e checamos novamente com `ls -la /opt/thp`. Ele deve apresentar a seguinte tela:
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/dfed7753-9fc0-4990-9930-579755770e49)
+
+Agora podemos começar a configurar o TheHive:  
+
+`nano /etc/thehive/application.conf`
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/03a7be99-410a-4c89-b055-ce77aa5bafb4)
+
+Temos que substituir as seguintes informações:  
+
+Nos dois _hostname_ substituímos pelo IP da máquina (**192.168.0.88**) e o _cluster-name_ para o mesmo configurado no Cassandra (**thehive_1** no caso):
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/004e829e-67d4-42fc-99da-b3dc422a0b6d)
+
+Por último, na linha do _application.baseUrl_, devemos inserir o IP da máquina (ficará **"ht<span>tps://192.168.0.88:9000"**):
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/0d6364e7-b2dd-42c4-b689-54a593d73481)
+
+Feche o arquivo usando Ctrl+X, e depois pressionando Y.  
+
+Hora de ativar o TheHive! Entre com os comandos:  
+
+`sytemctl start thehive`  
+`sytemctl enable thehive` 
+
+Para checar se o serviço está ativo, utilize o comando `sytemctl status thehive`. Ele deve apresentar esta tela:  
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/fae12ee0-4656-47b3-814f-17ea13b47b0a)
