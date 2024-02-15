@@ -62,7 +62,9 @@ Digite os seguintes comandos:
 
 Seguindo pelo terminal, agora vamos começar configurando o Cassandra:
 
-`nano /etc/cassandra/cassandra.yaml `
+`nano /etc/cassandra/cassandra.yaml `  
+
+Tirar do comentário as linhas _cluster.name_ (adicionar um nome de sua escolha) e _node.name_:
 
 ![cassandra_1](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/4c98d5a9-ef7e-4dc4-b5a4-7e6cea1f40e1)  
 
@@ -82,7 +84,7 @@ Na opção _seeds_, deverá ser substituído o _127.0.0.1:7000_ pelo IP da máqu
 
 Feche o arquivo usando Ctrl+X, e depois pressionando Y.  
 
-2. Após configurar o Cassandra, devemos interromper o serviço e apagar os arquivos antigos do Cassandra:  
+Após configurar o Cassandra, devemos interromper o serviço e apagar os arquivos antigos do Cassandra:  
 
 `sytemctl stop cassandra.service`  
 `rm -rf /var/lib/cassandra/*`  
@@ -98,7 +100,7 @@ Seguindo pelo terminal, agora vamos começar configurando o Elasticsearch:
 
 `nano /etc/elasticsearch/elasticsearch.yml `  
 
-Tirar do comentário as linhas `cluster.name` (adicionar um nome de sua escolha) e `node.name`:
+Tirar do comentário as linhas _cluster.name_ (adicionar um nome de sua escolha) e _node.name_:
 
 ![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/bc208610-abbb-4f53-90b6-991070de6925)
 
@@ -111,3 +113,12 @@ Por último, tirar o comentário da linha _cluster.initial_master_nodes_ e deixa
 ![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/4a7805dd-7ae1-4e36-b23e-d980fb96d334)
 
 Feche o arquivo usando Ctrl+X, e depois pressionando Y.
+
+Após configurar o Elasticsearch, devemos iniciar o serviço:  
+
+`sytemctl start elasticsearch`  
+`sytemctl enable elasticsearch`  
+
+Para checar se o serviço está ativo, utilize o comando `sytemctl status elasticsearch`. Ele deve apresentar esta tela:  
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/ad3b1168-a0c9-451f-8dd6-a0a1cbabd38d)
