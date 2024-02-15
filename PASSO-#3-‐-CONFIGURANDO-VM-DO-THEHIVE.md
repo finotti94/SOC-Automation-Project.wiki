@@ -166,7 +166,7 @@ Para checar se o serviço está ativo, utilize o comando `sytemctl status thehiv
 
 Por fim, testar na sua máquina host se o dashboard do TheHive está acessível (http://192.168.0.88:9000) e testar o login e senha padrão:  
 
-Login: admin@thehive.local
-Senha: secret
+**Login: admin<span>@thehive.local**  
+**Senha: secret**
 
 ![THEHIVE](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/3ab2bf76-3319-4121-8ff1-288a2b552a68)
