@@ -20,3 +20,20 @@ Abaixo de _<!-- Log analysis -->_, faremos uma cópia de parte do código para c
 Clicando com o direito e selecionando Propriedades, utilizaremos o Nome Completo informado:
 
 ![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/a1ef408d-74c0-485f-9dea-7fa2fb083b02)
+
+Após isso, faremos uma cópia do código, alterando o nome _Application_ para _Microsoft-Windows-Sysmon/Operational_:
+
+```
+<localfile>  
+   <location>Microsoft-Windows-Sysmon/Operational</location>
+   <log_format>eventchannel</log_format>
+</localfile>
+```
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/013be94c-b90d-4311-ac31-768110e46454)
+
+Salve o arquivo, vá em Serviços, procure pelo Wazuh e reinicie-o:
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/a6265e7e-14f3-4a13-b367-3f112d27aa5f)
+
+NOTA: toda vez que você alterar alguma configuração, você deve reiniciar o serviço.
