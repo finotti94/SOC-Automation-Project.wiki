@@ -88,4 +88,75 @@ Vamos alterar as seguintes linhas, substituindo o argumento _no_ por _yes_:
 
 Feche o arquivo usando Ctrl+X, e depois pressionando Y.
 
-Reinicie o serviço
+Reinicie o serviço usando o comando:  
+
+`systemctl restart wazuh-manager.service`
+
+Com isso, estaremos forçando o Wazuh a começar a arquivar todos os logs que ele fizer e colocá-los em um arquivo. Este arquivo localiza-se no diretório `/var/ossec/logs/archives`:
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/f03cd51b-7dd0-41b9-bd86-ec6b89a1779d)
+
+Para que o Wazuh possa começar a alimentar esses logs, precisamos alterar algumas configurações no arquivo _filebeat.yml_. Para isso, entramos com o seguinte comando:  
+
+`nano /etc/filebeat/filebeat.yml`  
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/f8d2fa59-8b2b-41ec-967a-fb9639fbe3b3)
+
+Substitua a condição do _archives_ para _true_:
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/2014a8c1-8bd8-4b04-bee7-db8cdd673c0f)
+
+Feche o arquivo usando Ctrl+X, e depois pressionando Y.
+
+Reinicie o serviço usando o comando:  
+
+`systemctl restart filebeat`
+
+***
+## Antes de Prosseguir, Realize esta Etapa
+
+1. No dashboard do Wazuh, selecione o **Menu**, embaixo de **Management* *selecione **Stack Management**:
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/7229112e-fcf2-4e0e-a975-8c2fd626fbeb)
+
+2. Em **Index Patterns**, selecione **Create index pattern**:
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/2f7f0151-8dc9-4158-8c4d-6c8e2e14887e)
+
+3. Colocaremos como nome **wazuh-archives*** (com o asterisco), e na próxima página o **Time field** como **timestamp**, e **Create index**:
+
+![FireShot Capture 069 - Create index pattern - Wazuh - 192 168 0 86](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/46ddd3cf-2e71-45b1-aa51-36c60e2f22a5)
+
+![FireShot Capture 069 - Create index pattern - Wazuh - 192 168 0 87](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/8fbd0946-7c86-4414-859e-c599454052a2)
+
+![FireShot Capture 070 - wazuh-archives_ - Wazuh - 192 168 0 86](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/2f74300c-68ea-4933-8e9d-f4686a192a7c)
+
+***
+
+Para checar se tudo está certo, vamos verificar se o arquivo archives.json gerou algum log para o mimikatz usando o comando:  
+
+`cat archives.json | grep -i mimikatz` _#imprime o conteúdo no terminal, procurando pela palavra-chave mimikatz desconsiderando case-sensitive_
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/910f7cda-874c-4ff2-920a-85e3d9c22d60)
+
+Neste caso, não foi gerado nenhum log, consequentemente não conseguiremos visualizá-lo no dashboard do Wazuh. Por isso, teremos que rodar o mimikatz no cliente Windows novamente:
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/786b1f9f-49ff-4667-aa11-d3c4d5fd0cfd)
+
+Para nos certificarmos que o mimikatz está sendo capturado pelo sysmon, abrimos o Visualizador de Eventos e vamos em **Logs de Aplicativos e Serviços/Microsoft/Windows/Sysmon**. Selecionando o log _Operational_, no menu de ações, podemos usar o _Filtrar Log Atual_ e digitar 1 no campo de identificação de evento (esta identificação é para associar criações de processos):
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/523df606-68d3-406f-a72e-2e3bd6b2a485)
+
+Buscando os eventos, conseguimos ver que o sysmon está conseguindo capturar:
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/c761f9ae-fb04-4479-9091-47966986fcf2)
+
+Configuramos no arquivo _ossec.conf_ para jogar os dados que o sysmon gera para o Wazuh, por isso, agora podemos refazer os passos anteriores e checar se os arquivos de log do Wazuh capturaram o mimikatz. Na máquina virtual do Wazuh manager, executamos o comando abaixo novamente:
+
+`cat archives.json | grep -i mimikatz`
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/22e98524-a07d-4639-863f-9d01aba109f3)
+
+Podemos notar que alguns dados referente ao mimikatz foram coletados, por conta disso, podemos voltar ao dashboard do Wazuh e filtrar por ele para ver se é retornado algum log. Abrindo o menu do dashboard, vá em _Discover_.
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/9c534c5e-2ee5-4b61-a9cd-3776dff263e5)
