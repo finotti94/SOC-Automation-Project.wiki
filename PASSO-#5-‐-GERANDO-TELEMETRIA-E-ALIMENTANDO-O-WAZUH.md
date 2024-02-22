@@ -157,6 +157,13 @@ Configuramos no arquivo _ossec.conf_ para jogar os dados que o sysmon gera para 
 
 ![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/22e98524-a07d-4639-863f-9d01aba109f3)
 
-Podemos notar que alguns dados referente ao mimikatz foram coletados, por conta disso, podemos voltar ao dashboard do Wazuh e filtrar por ele para ver se é retornado algum log. Abrindo o menu do dashboard, vá em _Discover_.
+Podemos notar que alguns dados referente ao mimikatz foram coletados, por conta disso, podemos voltar ao dashboard do Wazuh e filtrar por ele para ver se é retornado algum log. Abrindo o menu do dashboard, vá em _Discover_, e ao abrir a página, altere o filtro que está para _wazuh-alerts*_ para o que criamos anteriormente _wazuh-archives*_:
 
 ![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/9c534c5e-2ee5-4b61-a9cd-3776dff263e5)
+
+![FireShot Capture 071 - Discover - Wazuh - 192 168 0 86](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/a77c1b4c-69f8-4494-9929-868069fda4f2)
+
+Filtrando pela palavra-chave mimikatz, temos nossos resultados de busca:
+
+![FireShot Capture 072 - Discover - Wazuh - 192 168 0 86](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/ab12335b-979d-41de-82fe-e871ba2db7a4)
+
