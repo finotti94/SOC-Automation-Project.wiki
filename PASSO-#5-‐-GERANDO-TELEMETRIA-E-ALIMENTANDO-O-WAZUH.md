@@ -167,3 +167,47 @@ Filtrando pela palavra-chave mimikatz, temos nossos resultados de busca:
 
 ![FireShot Capture 072 - Discover - Wazuh - 192 168 0 86](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/ab12335b-979d-41de-82fe-e871ba2db7a4)
 
+## Criando Regras e Alertas
+
+Lembrando que, para nós, o que interessa é a opção que possui como _eventID_ o valor 1, pois para o sysmon, esse evento é o que nos mostra a [criação de processos](https://www.ultimatewindowssecurity.com/securitylog/encyclopedia/event.aspx?source=Sysmon&eventID=1).  
+
+Ao expandir o evento, ele nos informará alguns campos de informação sobre o mimikatz. Para podermos criar um alerta, usaremos o campo __data.win.eventdata.originalFileName_. Este campo é imutável, e não pode ser alterado para tentar burlar o alerta, diferente do campo _data.win.eventdata.image_, o qual se usássemos como parâmetro, ele poderia facilmente ser alterado e assim nunca disparar o alerta:
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/1ff2300e-73d7-4aaa-beb2-775d39d2e94d)
+
+Para começarmos a criar alertas, vamos até o menu com a seta para baixo e selecionar Management > Rules > Manage rules files:
+
+![FireShot Capture 073 - Wazuh - Wazuh - 192 168 0 86](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/d96b1b66-d864-4fff-aaa6-05976fbc3d2b)
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/67b7f13d-acb9-4dc6-8fa8-e71b7b4e3290)
+
+Por estarmos atrás do eventID 1 como dito anteriormente, na barra de pesquisa, iremos procurar pelo sysmon e escolher a opção _0800-sysmon_id_1.xml_:
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/0fdb6606-6842-4d38-b74b-d40491ca3c95)
+
+Acessamos o conteúdo do arquivo usando o botão do lado direito e copiamos uma parte do código para podermos montar nossa própria regra personalizada:
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/78a10793-45d4-4af4-a55f-09bb5d5cb47a)
+
+Voltando à tela anterior, agora iremos em Custom rules, ao lado da barra de pesquisa, e editaremos o arquivo local_rules.xml, colando a parte do código que acabamos de copiar:
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/58c813c0-b883-402d-9c8c-a9b53e64705e)
+
+Algumas considerações importantes:  
+* Sempre tomar cuidado com os espaçamentos e recuos do código;
+* O campo do _id_ sempre se iniciarão a partir de 100000;
+* O campo do _level_ mede a severidade, quanto maior o número, maior o grau de importância, podendo chegar até o máximo de 15;
+* Para o campo de _name_, tomar cuidado com caracteres maiúsculas e minúsculas, já que ele é case sensitive.
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/9bc4ec0b-89fa-4138-9978-8ad7445ff77e)
+
+Explicando o código editado:  
+* Colocamos no _id_ o valor 100002 como continuação da regra acima;
+* No campo _level_ colocamos o valor 15 como prioridade máxima;
+* _win.eventdata.originalFileName_ deve estar escrito corretamente, considerando suas maiúsculas e minúsculas;
+* O código irá procurar o exato nome do executável mimikatz.exe procurando pelo nome original;
+* Remover o campo _<options>no_full_log</options>_ pois queremos que sejam feitos os logs;
+* No campo _description_ será colocado a etiqueta de aviso a ser exibida;
+* No campo _id_ colocamos o valor T1003, que é caracterizado como [credential dump](https://attack.mitre.org/techniques/T1003/), e pelo o que o mimikatz é conhecido por fazer;  
+
+Após configurar o código corretamente, salve o arquivo e reinicie o Wazuh
