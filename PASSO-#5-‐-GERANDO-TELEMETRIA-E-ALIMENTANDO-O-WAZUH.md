@@ -210,4 +210,21 @@ Explicando o código editado:
 * No campo _description_ será colocado a etiqueta de aviso a ser exibida;
 * No campo _id_ colocamos o valor T1003, que é caracterizado como [credential dump](https://attack.mitre.org/techniques/T1003/), e pelo o que o mimikatz é conhecido por fazer;  
 
-Após configurar o código corretamente, salve o arquivo e reinicie o Wazuh
+Após configurar o código corretamente, salve o arquivo e reinicie o Wazuh clicando no botão Restart que aparecerá automaticamente:
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/a7f18d20-26a7-429f-a495-29ab3679c0be)
+
+Voltamos para a máquina virtual do cliente Windows. Para teste, iremos alterar o nome do aplicativo do mimikatz para comprovar se o alerta será emitido quando ele for executado:
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/619ead39-dc8d-4ed6-8eb7-4876382d8dd9)
+
+No PowerShell, vamos reiniciar o mimikatz, agora com nome diferente:
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/97947e05-ce19-4a13-912b-3492a328d4dd)
+
+Voltando ao dashboard do Wazuh, você pode verificar que o alerta foi emitido, e ao expandir o alerta, pode-se verificar o nome original do aplicativo e também o nome que alteramos:
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/01ff27c0-6742-4fc5-a0fd-a66269084bd3)
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/c172b2fc-ff59-4dd3-bc98-e664badcd8b8)
+
