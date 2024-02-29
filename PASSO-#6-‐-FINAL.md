@@ -107,5 +107,34 @@ Agora que conseguimos extrair o valor de hash do arquivo, podemos enviar automat
 
 ![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/39c5a9d2-2400-4e19-ad9e-6cb7b1c2f159)
 
-Copie o API key e salve-o, iremos usá-lo mais à frente. Voltando para o Shuffle, selecionamos o ícone azul, e nas opções renomearemos o _Change Me_ para **SHA256_REGEX**. Ao lado esquerdo, iremos buscar pela ferramenta do VirusTotal e clicar nela para que seja ativada:
+Copie o API key e salve-o, iremos usá-lo mais à frente. Voltando para o Shuffle, selecionamos o ícone azul, e nas opções renomearemos o _Change Me_ para **SHA256_REGEX**. Ao lado esquerdo, iremos buscar pelo aplicativo do VirusTotal e clicar nela para que seja ativada:
 
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/8366794c-4230-4c96-a9ac-008105777fb2)
+
+Após isso, arrastamos a ferramenta do VirusTotal para a área de trabalho. Nas configurações, iremos fazer o seguinte:
+
+* Substituímos o nome por VirusTotal;
+* No campo _Find Actions_, como estamos procurando pelo valor de hash, selecionamos a opção _Get a hash report_;
+* No campo Id, clique no botão de + e escolha a opção _Execution Argument > SHA256_REGEX > success > group_0 > list:
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/2a3ecb81-0c0c-4cb0-8a9e-2fda8e402880)
+
+* Em _Authentication_, selecionamos o sinal de + ao lado e inserimos a API key que copiamos anteriormente:
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/1be3dfaa-e15b-422b-a761-4ef17a2dcf51)
+
+No final, devemos ter essas configurações:
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/f03c1d2c-35dd-4848-810d-b34d7bdc3c26)
+
+Novamente, na aba lateral direita escrito _Explore runs_, selecione o ícone do Webhook (caso ele não esteja selecionado) e clique em _Rerun worflow_. Ele deve apresentar esta tela:
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/fd89a520-7b32-4a10-a55d-f1aaff38aa99)
+
+Se ampliarmos o caminho _body > data > attributes > last_analysis_stats_, teremos esta janela:
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/adbecf26-8d2c-4e0c-a54a-eca94a438bff)
+
+Isso significa que se olharmos para o parâmetro malicious, houveram 61 escaneamentos que detectaram que este arquivo é malicioso. Se procurarmos pelo valor do hash no próprio site do VirusTotal, podemos comparar que as informações batem:
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/5619cf24-3318-4c5d-b9fb-e9f60f0e3146)
