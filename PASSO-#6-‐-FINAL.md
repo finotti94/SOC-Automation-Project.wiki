@@ -58,9 +58,54 @@ Na máquina virtual do cliente Windows, reinicie o mimikatz e retorne ao Shuffle
 ![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/088ca9d2-89bd-4ce9-ac7d-4f1461139b7c)
 
 ***
-1. 
-1. 
-1. 
-1. 
-1. 
+## Workflow
+1. Alerta do mimikatz enviado para o Shuffle;
+1. Shuffle recebe alerta do mimikatz e extrai o hash SHA256 do arquivo;
+1. Checar a reputação no site do [VirusTotal](https://www.virustotal.com/gui/home/upload);
+1. Enviar detalhes para o TheHive para criar um alerta;
+1. Enviar um e-mail para o analista SOC para se iniciar a investigação.
 ***
+
+Para o próximo passo, devemos configurar o ícone Change Me como mostrado abaixo:
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/64d1e226-5364-4440-b6cb-192c12972433)
+
+* No campo Find Actions, busque e selecione a opção _Regex capture group_;
+* No campo input data, clique no botão de + e escolha a opção _Execution Argument > title > text > win > system > hashes_;
+
+Para o campo de _Regex_, teremos que buscar primeiro o valor de hash na janela de compilação:
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/cef8de45-5bc0-41d7-a05f-bc25cf25c68f)
+
+```
+SHA1=E3B6EA8C46FA831CEC6F235A5CF48B38A4AE8D69,MD5=29EFD64DD3C7FE1E2B022B7AD73A1BA5,SHA256=61C0810A23580CF492A6BA4F7654566108331E7A4134C968C2D6A05261B2D8A1,IMPHASH=55EE500BB4BDFC49F27A98AE456D8EDF
+```
+
+Usando o ChatGPT para criar um prompt pedindo para criar um regex que possa encontrar o valor do SHA256, temos que:  
+
+Prompt:  
+```
+Create a regex to parse the sha256 value:
+
+SHA1=E3B6EA8C46FA831CEC6F235A5CF48B38A4AE8D69,MD5=29EFD64DD3C7FE1E2B022B7AD73A1BA5,SHA256=61C0810A23580CF492A6BA4F7654566108331E7A4134C968C2D6A05261B2D8A1,IMPHASH=55EE500BB4BDFC49F27A98AE456D8EDF
+```
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/22ae5af6-cfb5-49fd-a82b-da97b5a9f907)
+
+Copie o código e cole na configuração do Shuffle:
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/73e6ff58-d296-4409-99a8-ff4dc8aebdef)
+
+Na aba lateral direita escrito _Explore runs_, selecione o ícone do Webhook (caso ele não esteja selecionado) e clique em _Rerun worflow_:
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/6b156743-03a2-452b-aeb9-b5aba8cdda70)
+
+Após a recompilação, selecione a seta ao lado do ícone azul. Como mostrado, o valor de hash do SHA256 foi detectado:
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/ad2b487b-52cd-4e63-9f1c-4587b7ecdae2)
+
+Agora que conseguimos extrair o valor de hash do arquivo, podemos enviar automaticamente para o VirusTotal para checarmos a reputação dele. Ao entrar no site do [VirusTotal](https://www.virustotal.com/gui/home/upload), será necessário criar uma conta. Com ela criada, clique no avatar do usuário e selecione a opção _API key_. Ele te levará até esta tela:
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/39c5a9d2-2400-4e19-ad9e-6cb7b1c2f159)
+
+Copie o API key e salve-o, iremos usá-lo mais à frente. Voltando para o Shuffle, selecionamos o ícone azul, e nas opções renomearemos o _Change Me_ para **SHA256_REGEX**. Ao lado esquerdo, iremos buscar pela ferramenta do VirusTotal e clicar nela para que seja ativada:
+
