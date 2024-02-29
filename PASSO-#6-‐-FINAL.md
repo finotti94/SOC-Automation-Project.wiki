@@ -56,3 +56,11 @@ Na máquina virtual do cliente Windows, reinicie o mimikatz e retorne ao Shuffle
 ![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/458fe4e9-8ec1-4284-8ff6-1c8762ddc53b)
 
 ![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/088ca9d2-89bd-4ce9-ac7d-4f1461139b7c)
+
+***
+1. 
+1. 
+1. 
+1. 
+1. 
+***
