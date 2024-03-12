@@ -138,3 +138,35 @@ Se ampliarmos o caminho _body > data > attributes > last_analysis_stats_, teremo
 Isso significa que se olharmos para o parâmetro malicious, houveram 61 escaneamentos que detectaram que este arquivo é malicioso. Se procurarmos pelo valor do hash no próprio site do VirusTotal, podemos comparar que as informações batem:
 
 ![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/5619cf24-3318-4c5d-b9fb-e9f60f0e3146)
+
+
+***
+## Antes de Prosseguir, Realize esta Etapa
+
+1. Antes de prosseguirmos, vamos criar uma nova organização e um novo usuário para ela. Ao entrar no TheHive, na tela inicial, no canto superior esquerdo, clique no botão de + e podemos preencher com as informações (nome e descrição) e as opções abaixo padrão.
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/94534fec-cd94-4795-bc3c-2c843df97ddd)
+
+2. Após tê-la criado, entre nela e selecione a opção "Add User". Iremos adicionar dois usuários:
+
+   2.1. O primeiro, clicando no botão de + no canto superior esquerdo, será configurado da seguinte maneira:
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/0d70dff1-14fb-4a4c-a49b-4a45b27a6ee0)
+
+   2.2. O segundo, clicando no botão de + no canto superior esquerdo, será configurado da seguinte maneira:  
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/92bcaa7f-1250-45cb-a114-c646e0f8a24d)
+
+3. Próximo passo será configurar as senhas para os dois usuários. Para o primeiro, selecionamos preview ao passar o cursor no usuário **thehive-test** e lá embaixo selecionamos _set new password_ (para este caso, colocamos **thehivetest123**):
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/d17c6212-f779-4968-b8e6-fe1cd02e6a52)
+
+Para o usuário **SOAR**, seguimos o mesmo passo, com a diferença que para este iremos selecionar a opção _create_ abaixo do API key, a qual utilizaremos mais tarde para nos autenticar com o Shuffle (chave API neste caso será **2R9Yacf5Vpa+0JHApcLQ2477JblD9qSV**):
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/86d3889c-a998-42b4-9d0b-951bcb317fd7)
+
+***
+
+
+Agora iremos passar esses detalhes para o TheHive para que ele possa criar um alerta para realizar o gerenciamento de caso. No Shuffle, procure pelo TheHive e arraste-o para a área de trabalho:
+
