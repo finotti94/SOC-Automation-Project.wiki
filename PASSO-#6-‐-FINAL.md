@@ -161,7 +161,7 @@ Isso significa que se olharmos para o parâmetro malicious, houveram 61 escaneam
 
 ![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/d17c6212-f779-4968-b8e6-fe1cd02e6a52)
 
-Para o usuário **SOAR**, seguimos o mesmo passo, com a diferença que para este iremos selecionar a opção _create_ abaixo do API key, a qual utilizaremos mais tarde para nos autenticar com o Shuffle (chave API neste caso será **2R9Yacf5Vpa+0JHApcLQ2477JblD9qSV**):
+Para o usuário **SOAR**, seguimos o mesmo passo, com a diferença que para este iremos selecionar a opção _create_ abaixo do API key, a qual utilizaremos mais tarde para nos autenticar com o Shuffle (chave API neste caso será **cFxxz9x9OhnRTtbr4bfrcr9sPikk3O89**):
 
 ![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/86d3889c-a998-42b4-9d0b-951bcb317fd7)
 
@@ -180,8 +180,29 @@ Ao selecionar o ícone do TheHive, na aba lateral de configurações, iremos sel
 
 ![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/3fd9c325-df71-4dd3-b877-500e2f9feba9)
 
-Seguindo, iremos continuar configurando alguns campos do TheHive (lembrar antes de conectar o TheHive ao VirusTotal):
+Seguindo, iremos continuar configurando alguns campos do TheHive (lembrar antes de conectar o VirusTotal ao TheHive, exatamente nesta ordem):
 
 * Find Actions: Create alert
+* Title: $exec.title
+* Tags: ["T1003"]
+* Summary: Mimikatz activity detection on host:$exec.text.win.system.computer and the proccess ID is$exec.text.win.system.processID and the command line * is:$exec.text.win.eventdata.commandLine
+* Severity: 2
+* Type: Internal
+* Tlp: 2
+* Status: New
+* Sourceref: \"Rule: 100002\"
+* Source: Wazuh
+* Pap: 2
+* Flag: false
+* Description: Mimikatz Detected on host:$exec.text.win.system.computer from user:$exec.all_fields.data.win.eventdata.user
+* Date: $exec.text.win.eventdata.utcTime
 
-![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/88423355-5917-4e10-b446-335e1870239e)
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/eb39a7bc-1f3a-40f3-b1c8-59e5c451992f)
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/df841864-6000-4285-9c2b-0893933723a6)
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/ae2be3c4-259d-4029-ad5e-501ab5191a32)
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/e2a9f5bc-dec4-4e91-9499-a43f94754011)
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/b2005184-ab54-4c60-928d-c8b148ec0862)
+
+
+
+
