@@ -167,6 +167,21 @@ Para o usuário **SOAR**, seguimos o mesmo passo, com a diferença que para este
 
 ***
 
+Agora iremos configurar o TheHive no Shuffle para que ele possa criar um alerta para realizar o gerenciamento de caso. No Shuffle, procure pelo TheHive e arraste-o para a área de trabalho:
 
-Agora iremos passar esses detalhes para o TheHive para que ele possa criar um alerta para realizar o gerenciamento de caso. No Shuffle, procure pelo TheHive e arraste-o para a área de trabalho:
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/66ff72a2-29a7-4d36-aa86-687697247c73)
 
+Ao selecionar o ícone do TheHive, na aba lateral de configurações, iremos selecionar o + perto da aba de _Authentication_ e entrar com a chave API criada nos passos anteriores e com o IP do TheHive e clicar em _submit_:
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/712a9bde-f90e-41ab-8c76-6b0ec76e3f7d)
+
+**API key: 2R9Yacf5Vpa+0JHApcLQ2477JblD9qSV**  
+**URL: http://192.168.0.88:9000**
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/3fd9c325-df71-4dd3-b877-500e2f9feba9)
+
+Seguindo, iremos continuar configurando alguns campos do TheHive (lembrar antes de conectar o TheHive ao VirusTotal):
+
+* Find Actions: Create alert
+
+![image](https://github.com/finotti94/SOC-Automation-Project/assets/7770279/88423355-5917-4e10-b446-335e1870239e)
